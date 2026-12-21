@@ -4,23 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#14171B">
+<meta name="theme-color" content="#121212">
 <title>Интервью с Михаилом Загитовым</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121212'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2336E2C2'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="В российском кино хватает специалистов, но им сложно выжить">
+<meta property="og:description" content="Интервью с Михаилом Загитовым">
+<meta property="og:image" content="https://mikehargest.github.io/interview-zagitov/img/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#14171B;--text:#DCE2E8;--accent:#36E2C2;
+  --bg:#121212;--text:#E6E6E4;--accent:#E6E6E4;
   --muted:color-mix(in srgb,var(--text) 55%,var(--bg));
   --body:color-mix(in srgb,var(--text) 90%,var(--bg));
   --line:color-mix(in srgb,var(--text) 12%,var(--bg));
   --surface:color-mix(in srgb,var(--text) 4%,var(--bg));
-  --toc:240px;
+  --toc:320px;
 }
-html{scroll-behavior:smooth;scroll-padding-top:32px}
-body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+@property --page-bg{syntax:"<color>";inherits:true;initial-value:#121212}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#E6E6E4}
+html{--page-bg:#121212;transition:--page-bg .6s ease,--accent .6s ease;scroll-behavior:smooth;scroll-padding-top:32px}
+body{background:var(--page-bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 
 /* тонкая линия прогресса */
 .progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:50}
@@ -28,83 +36,133 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
 /* содержание — только на широких экранах */
 .toc{display:none}
 @media (min-width:1180px){
-  .toc{display:block;position:fixed;left:40px;top:50%;transform:translateY(-50%);width:176px}
-  .sheet{margin-left:var(--toc)}
+  .toc{display:flex;align-items:flex-start;position:fixed;left:0;top:0;bottom:0;width:340px;z-index:20;pointer-events:none}
 }
-.toc a{display:block;padding:8px 0 8px 14px;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.3;border-left:1px solid var(--line);transition:color .2s,border-color .2s}
-.toc a i{font-style:normal;font-size:12px;margin-right:10px;opacity:.7}
+.toc::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 38%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-mask-image:radial-gradient(ellipse 95% 64% at 0% 50%,#000 42%,transparent 100%);mask-image:radial-gradient(ellipse 95% 64% at 0% 50%,#000 42%,transparent 100%)}
+.toc-in{position:relative;margin-top:clamp(64px,22vh,220px);pointer-events:auto;margin-left:28px;width:280px;max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:none;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.toc a{display:block;color:color-mix(in srgb,var(--text) 88%,var(--bg));text-decoration:none;font-size:13px;line-height:1.35;transition:color .2s}
 .toc a:hover{color:var(--text)}
-.toc a.on{color:var(--text);border-left-color:var(--accent)}
-.toc a.on i{color:var(--accent);opacity:1}
+.toc .th{display:flex;align-items:center;gap:8px;margin-top:22px}
+.toc .tg:first-child .th{margin-top:0}
+.toc .th a{display:flex;gap:10px;font-size:14px;font-weight:500;color:var(--text);padding:4px 0}
+.toc .th a i{font-style:normal;color:var(--accent)}
+.toc .th a.on{color:var(--text)}
+.toc .tc{color:var(--accent);width:16px;height:16px;display:grid;place-items:center;transform:rotate(-90deg);transition:transform .35s ease;pointer-events:none}
+.toc .tg.open .tc{transform:none}
+.toc .ts{max-height:0;opacity:0;overflow:hidden;visibility:hidden;transition:max-height .45s ease,opacity .35s ease,visibility 0s .45s}
+.toc .tg.open .ts{max-height:220px;opacity:1;visibility:visible;transition:max-height .45s ease,opacity .35s ease .1s,visibility 0s}
+.toc .ts a{display:flex;gap:10px;padding:6px 0 6px 24px;white-space:nowrap;overflow:hidden}
+.toc .ts a i{font-style:normal;flex:none;color:var(--accent);opacity:.8;font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+.toc .ts a span{overflow:hidden;text-overflow:ellipsis}
+.toc .ts a.on{color:var(--text)}
+.toc .ts a.on i{opacity:1}
 
-/* колонка */
-.cover,.person,.stage,.outro{margin-left:max(24px,calc((100% - 960px) / 2));margin-right:24px}
-.cover{width:min(960px,100% - 48px);padding:88px 0 0}
-.person,.stage,.outro{width:min(720px,100% - 48px)}
+.page{container-type:inline-size}
+/* колонка: ширина текста, отступ слева под оглавление */
+.sheet{--W:720px;--tocw:0px;--mr:24px;
+  --ml:max(var(--tocw),calc((100cqw - var(--W))/2),24px);
+  --tcw:min(var(--W),calc(100cqw - var(--ml) - var(--mr)))}
+@media (min-width:1180px){.sheet{--W:780px;--tocw:var(--toc);--mr:32px}}
+@media (min-width:1560px){.sheet{--W:860px}body{font-size:19px}}
+.intro,.person,.stage,.outro{margin-left:var(--ml);width:var(--tcw)}
 
-/* обложка */
-.kicker{font:500 13px/1 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:32px}
-.cover h1{font-weight:600;font-size:clamp(36px,5.8vw,72px);line-height:1.04;letter-spacing:-.03em;max-width:13em}
-.cover h1 em{font-style:normal;color:var(--accent)}
-.cover-grid{display:flex;flex-direction:column;margin-top:44px}
-.cover-side{order:1;max-width:36em}
-.cover-img{order:2;margin-top:56px}
-.lead{color:var(--body)}
-.meta{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
-.meta div{display:flex;gap:8px}
-.meta dt{color:var(--muted)}
-.meta dd{color:var(--text)}
-
-/* герой */
-.person{display:grid;grid-template-columns:140px 1fr;gap:32px;align-items:center;margin-top:96px;padding-top:40px;border-top:1px solid var(--line)}
+/* первый кадр */
+.hero{position:relative;display:flex;align-items:flex-end;width:100cqw;
+  min-height:min(92vh,860px);overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 38%,color-mix(in srgb,var(--page-bg) 70%,transparent) 72%,var(--page-bg) 100%)}
+.hero-inner{position:relative;z-index:1;width:var(--tcw);margin-left:var(--ml);padding:0 0 56px}
+.hero h1{font-weight:600;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.03em}
+.intro{margin-top:56px}
+.hero-credit{margin-top:24px;font-size:18px;color:color-mix(in srgb,var(--text) 78%,var(--bg))}
+.lead{font-size:clamp(19px,2.1vw,22px);line-height:1.6;color:var(--body)}
+.ph-text{border:1px dashed color-mix(in srgb,var(--text) 26%,transparent);border-radius:4px;padding:.5em .9em;color:var(--muted);font-size:.92em}
 .person-label{font-size:13px;color:var(--accent);margin-bottom:10px}
 .person h2{font-weight:600;font-size:clamp(26px,3.2vw,34px);letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
+.about{margin-top:20px}
+.about-author{margin-left:var(--ml);width:var(--tcw);margin-top:28px;margin-bottom:8px}
+.about-author .ph-text{margin-top:6px}
+.qn{display:block;color:var(--accent);font-size:13px;font-weight:500;letter-spacing:.1em;margin-bottom:10px}
+
+/* герой */
+.person{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
 
 /* этап */
 .stage{margin-top:150px}
-.stage-head{padding-top:28px;border-top:1px solid var(--line);margin-bottom:64px}
-.stage-no{display:block;color:var(--accent);font-size:14px;font-weight:500;letter-spacing:.1em;margin-bottom:20px}
-.stage-head h2{font-weight:600;font-size:clamp(30px,4.2vw,46px);letter-spacing:-.025em;line-height:1.1}
-.sub{margin-top:14px;color:var(--muted);font-size:17px;line-height:1.5}
+.stage-head{padding-top:36px;border-top:1px solid var(--line);margin-bottom:72px}
+.stage-no{display:block;font-weight:600;font-size:clamp(96px,15vw,168px);line-height:.82;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--accent) 70%,transparent);margin:0 0 -.16em -.04em;user-select:none}
+.stage-head h2{position:relative;font-weight:600;font-size:clamp(32px,4.6vw,52px);letter-spacing:-.028em;line-height:1.08}
+.sub{margin-top:16px;color:color-mix(in srgb,var(--text) 72%,var(--bg));font-size:18px;line-height:1.5}
 
 /* вопрос и ответ */
 .qa{margin-bottom:76px}
-.qn{display:block;color:var(--accent);font-size:13px;font-weight:500;letter-spacing:.1em;margin-bottom:10px}
-.qt{display:block;font-weight:600;font-size:clamp(20px,2.4vw,25px);line-height:1.35;letter-spacing:-.012em}
+.qt{display:block;color:var(--accent);font-weight:600;font-size:clamp(20px,2.4vw,25px);line-height:1.35;letter-spacing:-.012em}
 .q{font-weight:600;margin-bottom:24px}
 .a p{margin-bottom:1.1em;color:var(--body)}
 .a p:last-child{margin-bottom:0}
 
 /* цитата */
-.pull{margin:-12px 0 76px;font-weight:500;font-size:clamp(26px,3.5vw,38px);line-height:1.22;letter-spacing:-.022em}
-.pull::before{content:"";display:block;width:40px;height:2px;background:var(--accent);margin-bottom:26px}
+.pull{position:relative;margin:-12px 0 84px;font-weight:500;font-size:clamp(27px,3.7vw,40px);line-height:1.22;letter-spacing:-.022em;color:color-mix(in srgb,var(--accent) 16%,var(--text))}
+.pull span::before{content:"\00AB";color:var(--accent);font-weight:400;margin-right:.12em}
+.pull span::after{content:"\00BB";color:var(--accent);font-weight:400;margin-left:.12em}
+@media (min-width:900px){.pull span::before{position:absolute;left:-.78em;top:-.04em;margin:0}}
 
-/* места под фото */
-.ph{--ar:16/9;aspect-ratio:var(--ar);display:grid;place-items:center;text-align:center;padding:16px;overflow:hidden;
-  border:1px dashed color-mix(in srgb,var(--text) 26%,transparent);border-radius:4px;background:var(--surface);color:var(--muted)}
-.ph::before{content:attr(data-label) "\A" attr(data-spec);white-space:pre-line;font-size:13px;line-height:1.6;max-width:28em}
-.ph.sm{padding:6px}.ph.sm::before{font-size:10px}
-.ph-text{border:1px dashed color-mix(in srgb,var(--text) 26%,transparent);border-radius:4px;padding:.5em .9em;color:var(--muted);font-size:.92em}
-.fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2em 0}
-.fig-pair .ph{margin:0}
-.a .ph.fig-wide{margin:2em 0}
+/* пустые рамки под материалы */
+.slot{display:grid;place-items:center;text-align:center;padding:12px;font-size:13px;line-height:1.6;color:var(--muted);border:1px dashed color-mix(in srgb,var(--text) 22%,transparent);border-radius:4px;background:var(--surface)}
+.slot-lead{height:7.5em}
+.slot-line{height:2.2em;margin-bottom:12px}
+.slot-line.short{width:60%;margin-bottom:0}
+.slot-wide{aspect-ratio:21/9;margin:2.4em 0;width:100cqw;margin-left:calc(-1*var(--ml))}
+.slot-ava{width:72px;aspect-ratio:1}
+.media{margin:0}
+.media img,.slide img{display:block;width:100%;height:auto;background:var(--surface)}
+.media img{border-radius:0}
+.a .media{margin:2em 0}
+.cover-img img{display:block;width:100%;height:auto;max-height:80vh;object-fit:cover;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+/* небольшое фото внутри колонки, края растворяются в фон */
+.split{display:grid;gap:22px;margin:1.6em 0 2em;align-items:start}
+.split-text p{margin-bottom:0 !important}
+.split-img{width:min(100%,520px);margin:0 auto}
+.split-img img{display:block;width:100%;height:auto;border-radius:10px}
+@media (min-width:900px){
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}
+  .split-img{width:100%;margin:0}
+}
+/* горизонтальный скролл: вертикальная прокрутка двигает кадры вбок */
+.slider.hs{--sh:min(78vh,calc(100cqw/2));--sh:min(78svh,calc(100cqw/2));height:calc(var(--sh) + (var(--n) - 1)*40vh);margin-block:2.2em}
+.hpin{position:sticky;top:calc((100vh - var(--sh))/2);top:calc((100svh - var(--sh))/2);height:var(--sh)}
+.slides{position:relative;width:100%;height:var(--sh)}
+.slide{position:absolute;inset:0;margin:0 !important;opacity:0;transition:opacity .8s ease}
+.slide figcaption{position:absolute;right:24px;bottom:calc(12% + 10px);z-index:2;max-width:calc(100% - 48px);text-align:right;font-size:14px;line-height:1.4;color:#EDEDEA;background:rgba(10,10,10,.62);padding:5px 12px;border-radius:6px}
+.slide.on{opacity:1}
+.slide>img,.slide>video{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+/* на всю ширину экрана */
+.a .media,.a .slider{width:100cqw;max-width:none;margin-left:calc(-1*var(--ml))}
 
 /* финал */
-.outro{margin-top:150px;padding-top:40px;border-top:1px solid var(--line)}
-.outro-text{font-size:clamp(20px,2.4vw,25px);line-height:1.55;font-weight:500;letter-spacing:-.01em}
-.author{display:grid;grid-template-columns:88px 1fr;gap:20px;align-items:center;margin-top:56px}
-.author b{font-weight:600}
-.author span{color:var(--muted);font-size:15px}
-.foot{margin-top:96px;padding:0 0 64px;color:var(--muted)}
-.foot .kicker{margin:0}
+.outro{margin-top:150px}
+.outro-text{color:var(--body)}
+.credits{margin-top:140px;padding:96px 0 120px;text-align:center}
+.credits dl{display:grid;gap:28px}
+.credits dl div{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:baseline}
+.credits dt{text-align:right;color:var(--muted);font-size:15px}
+.credits dd{text-align:left;font-weight:600;font-size:clamp(18px,2.2vw,22px)}
+.credits dd.ph-text{justify-self:start;font-weight:400;font-size:.9em}
+.again{display:inline-block;margin-top:96px;color:var(--muted);font-size:15px;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;transition:color .2s,border-color .2s}
+.again:hover{color:var(--accent);border-color:var(--accent)}
 
 @media (max-width:700px){
   body{font-size:17px}
-  .cover{padding-top:56px}
-  .cover-img{margin-top:40px}
-  .person{grid-template-columns:1fr;gap:24px;margin-top:72px}
-  .person .ph{max-width:200px}
+  .hero{min-height:82vh}
+  .credits dl div{grid-template-columns:1fr;gap:4px;text-align:center}
+  .credits dt,.credits dd{text-align:center}
+  .credits dd.ph-text{justify-self:center}
+  .hero-inner{padding-bottom:40px}
+  .person{margin-top:72px}
   .stage{margin-top:110px}
+  .slider.hs{--sh:min(70svh,calc(100cqw*2/3))}
   .stage-head{margin-bottom:48px}
   .qa{margin-bottom:60px}
   .pull{margin-bottom:60px}
@@ -115,47 +173,78 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
 
 <div class="progress" id="progress"></div>
 <nav class="toc" aria-label="Содержание">
-  <a href="#s1"><i>01</i>Референс</a>
-  <a href="#s2"><i>02</i>Пайплайн</a>
-  <a href="#s3"><i>03</i>Масштаб</a>
-  <a href="#s4"><i>04</i>Финальный рендер</a>
+<div class="toc-in">
+  <div class="tg">
+    <div class="th"><span class="tc" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></span><a href="#s1"><i>1</i><span>Референс</span></a></div>
+    <div class="ts">
+      <a href="#q1"><i>01</i><span>Как ты пришёл в CGI и что стало первым шагом?</span></a>
+      <a href="#q2"><i>02</i><span>Ты одновременно учишься и преподаёшь. Чему тебя научила практика, чего не дал университет?</span></a>
+      <a href="#q3"><i>03</i><span>Что сегодня нужно молодому человеку, чтобы войти в индустрию: образование, портфолио или знакомства?</span></a>
+    </div>
+  </div>
+  <div class="tg">
+    <div class="th"><span class="tc" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></span><a href="#s2"><i>2</i><span>Пайплайн</span></a></div>
+    <div class="ts">
+      <a href="#q4"><i>04</i><span>Как устроена работа над визуальными эффектами в российском кино и чем она отличается от зарубежной?</span></a>
+      <a href="#q5"><i>05</i><span>Что зритель обычно не замечает в кадре, хотя это сделано в CGI?</span></a>
+      <a href="#q6"><i>06</i><span>Как нейросети меняют твою работу и работу тех, кому ты преподаёшь?</span></a>
+    </div>
+  </div>
+  <div class="tg">
+    <div class="th"><span class="tc" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></span><a href="#s3"><i>3</i><span>Масштаб</span></a></div>
+    <div class="ts">
+      <a href="#q7"><i>07</i><span>Ты знаешь и российский, и зарубежный кинопроцесс. Где российский сильнее?</span></a>
+      <a href="#q8"><i>08</i><span>Где Россия отстаёт и почему: деньги, технологии, кадры или организация?</span></a>
+      <a href="#q9"><i>09</i><span>Хватает ли в России специалистов по визуальным эффектам и куда идут те, кто выучился?</span></a>
+    </div>
+  </div>
+  <div class="tg">
+    <div class="th"><span class="tc" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></span><a href="#s4"><i>4</i><span>Финальный рендер</span></a></div>
+    <div class="ts">
+      <a href="#q10"><i>10</i><span>Если выбрать одно: что в российской киноиндустрии работает лучше всего и что мешает ей развиваться сильнее всего?</span></a>
+      <a href="#q11"><i>11</i><span>Что нужно изменить, чтобы тем, кто сейчас учится, было где работать?</span></a>
+      <a href="#q12"><i>12</i><span>Что ты посоветуешь тем, кто только идёт в профессию?</span></a>
+    </div>
+  </div>
+</div>
 </nav>
 
+<div class="page">
 <div class="sheet">
 
 <!-- ======================= ОБЛОЖКА ======================= -->
-<header class="cover">
-  <p class="kicker">Интервью · CGI и кино</p>
-  <h1>В российском кино хватает специалистов, но им сложно <em>выжить</em></h1>
-  <div class="cover-grid">
-    <div class="ph cover-img" data-label="Обложка: рендер или кадр из работы Михаила" data-spec="от 2400×1350 · кадрируется под вариант"></div>
-    <div class="cover-side">
-      <p class="lead ph-text">[Место под лид: 2–3 предложения о том, о чём разговор и почему он важен]</p>
-      <dl class="meta">
-        <div><dt>Рубрика:</dt><dd>Интервью</dd></div>
-        <div><dt>Тема:</dt><dd>CGI и кино</dd></div>
-        <div><dt>Время чтения:</dt><dd>≈ 10 минут</dd></div>
-      </dl>
-    </div>
+<header class="hero" id="top" data-bg="#121212" data-accent="#E6E6E4">
+  <img class="hero-img" src="img/cover.jpg" width="3000" height="1688" alt="Рендер: бюст бойца в шлеме и броне, подвешенный на тросах в тёмной студии">
+  <div class="hero-inner">
+    <h1>В российском кино хватает специалистов, но им сложно выжить</h1>
+    <p class="hero-credit">Интервью с Михаилом Загитовым</p>
   </div>
 </header>
 
-<!-- ======================= ГЕРОЙ ======================= -->
-<section class="person">
-  <div class="ph" style="--ar:4/5" data-label="Портрет героя" data-spec="4:5 · от 1200×1500"></div>
+<section class="intro" data-bg="#121212" data-accent="#E6E6E4">
+  <p class="lead ph-text">[Место под лид: 2–3 предложения о том, о чём разговор и почему он важен]</p>
+</section>
+
+<section class="about-author" data-bg="#121212" data-accent="#E6E6E4">
+    <p class="person-label">Об авторе</p>
+    <p class="ph-text">[Об авторе: кто делал это интервью, 1–2 предложения]</p>
+  </section>
+
+  <section class="person" data-bg="#121212" data-accent="#E6E6E4">
   <div class="person-info">
     <p class="person-label">Герой интервью</p>
     <h2>Михаил Загитов</h2>
-    <p class="role ph-text" style="display:inline-block">[Роль уточнить: например, 3D/CGI-художник, куратор курса по анимации, студент]</p>
+    <p class="role ph-text">[Роль уточнить: например, 3D/CGI-художник, куратор курса по анимации, студент]</p>
+    <p class="about ph-text">[О спикере: 2–4 предложения о Михаиле Загитове: чем занимается, где учится и преподаёт, над чем работал]</p>
   </div>
 </section>
 
 <main>
 
 <!-- ======================= 1. РЕФЕРЕНС ======================= -->
-<section class="stage" id="s1">
+<section class="stage" id="s1" data-accent="#F2D48A" data-bg="#15161A">
   <header class="stage-head">
-    <span class="stage-no">01</span>
+    <span class="stage-no">1</span>
     <h2>Референс</h2>
     <p class="sub">Как LEGO и «Звёздные войны» превратились в профессию</p>
   </header>
@@ -166,12 +255,8 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
       <div class="a"><div class="at">
         <p>Как будто всегда к этому шло. Ключевые моменты начались лет с четырёх: папа купил мне первый набор LEGO, и я собирал то, что появлялось в воображении. А когда он показал мне «Звёздные войны», началась эпопея с космическими кораблями, крейсерами и фрегатами. Я мог с утра до вечера сидеть и собирать, у нас была целая своя вселенная. Мы смотрели и пересматривали фильмы. Помню, как вышел «Обливион»: эти дроны были прекрасны, и я днями сидел и собирал их.</p>
         <p>Переломный момент случился где-то в двадцатом году. Я пару лет делал игры, но это было скорее попыткой попробовать инструментарий. Код я без особого удовольствия писал, творчество нравилось больше. Мне купили более мощный ноутбук, и я загорелся идеей попробовать сделать 3D-объекты для своих игр. Я даже папе сказал, когда мы покупали компьютер, что надо пробовать, будто знал этот момент.</p>
-        <p>Я нашёл на YouTube туториал, он до сих пор у меня в памяти: киберпанк-вывеска в Cinema 4D. Повторял за ним один в один. И понял: это как LEGO, только без ограничений и готовых деталей. Можно самому создать любые детали и любой уровень реалистичности. Одной из первых моих работ была иситка из «Звёздных войн»: я знал всего четыре инструмента в Cinema 4D, добавление объектов, масштаб и перемещение, и днями собирал его из простых форм на фоне HDRI-карты звёздного неба.</p>
+        <div class="split"><div class="split-text"><p>Я нашёл на YouTube туториал, он до сих пор у меня в памяти: киберпанк-вывеска в Cinema 4D. Повторял за ним один в один. И понял: это как LEGO, только без ограничений и готовых деталей. Можно самому создать любые детали и любой уровень реалистичности. Одной из первых моих работ была иситка из «Звёздных войн»: я знал всего четыре инструмента в Cinema 4D, добавление объектов, масштаб и перемещение, и днями собирал его из простых форм на фоне HDRI-карты звёздного неба.</p></div><figure class="split-img"><img src="img/old-sign.jpg" width="1080" height="810" alt="Старая работа: неоновая вывеска с иероглифами на металлической сетке"></figure></div>
         <p>С этой точки я ушёл от игр и всё глубже уходил в 3D. Двухмерный рисунок всегда остаётся слепком реальности, который нельзя пощупать. А в 3D ты создаёшь физическое пространство, в котором, надеюсь, в недалёком будущем можно будет побывать, например через VR. Меня зацепило, что можно создать безграничное количество материала и рассказать историю.</p>
-        <div class="fig-pair">
-          <figure class="ph" style="--ar:4/3" data-label="Детство: LEGO и первые модели" data-spec="4:3 · от 1200×900"></figure>
-          <figure class="ph" style="--ar:4/3" data-label="Первая работа в Cinema 4D: корабль из «Звёздных войн»" data-spec="4:3 · от 1200×900"></figure>
-        </div>
       </div></div>
     </article>
     <blockquote class="pull"><span>Это как LEGO, только без ограничений и готовых деталей.</span></blockquote>
@@ -182,7 +267,16 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
         <p>Самое забавное, что в профессию я пришёл раньше, чем начал учиться. Образование было нужно, потому что родители считают его очень важным, хотя в моей сфере оно играет гораздо меньшую роль, чем то, что ты можешь показать в портфолио. Других вузов, где преподают мою специальность, я не видел, поэтому пошёл учиться.</p>
         <p>Всё изучение у меня было самостоятельным: видео на YouTube, бесплатные стримы художников. Ставишь стрим на паузу, идёшь искать этого художника, смотришь, как он работает.</p>
         <p>Главной стала одна работа: гиперподробный hard surface-проект, над которым я сидел до шести утра около полугода. Я делал каждую деталь, в том числе гидравлику, потом понимал, что подвеска выглядит нереалистично, и начинал заново. Никому не рекомендую так учиться, но эта работа дала мне авторитет и обеспечила как минимум два рабочих места. Мне было шестнадцать, года через два после того, как я начал.</p>
-        <figure class="ph fig-wide" data-label="Hard surface-проект, над которым Михаил сидел полгода" data-spec="16:9 · от 1920×1080"></figure>
+        <div class="slider hs" style="--n:6">
+          <div class="hpin"><div class="slides">
+            <figure class="slide on"><img src="img/vehicle-1.jpg" width="2560" height="1080" alt="Вездеход в ангаре: общий вид спереди"></figure>
+            <figure class="slide"><img src="img/vehicle-2.jpg" width="2560" height="1080" alt="Шасси вездехода сверху: узлы подвески висят на тросах"></figure>
+            <figure class="slide"><img src="img/vehicle-3.jpg" width="2560" height="1080" alt="Подвеска вездехода: цилиндры, рычаги и колёсные узлы"></figure>
+            <figure class="slide"><img src="img/vehicle-4.jpg" width="2560" height="1080" alt="Внутреннее устройство вездехода: рама, проводка и гидравлика"></figure>
+            <figure class="slide"><img src="img/vehicle-5.jpg" width="2560" height="1080" alt="Кабина и гидравлика вездехода крупным планом"></figure>
+            <figure class="slide"><img src="img/vehicle-6.jpg" width="2560" height="1080" alt="Башенная установка вездехода крупным планом"></figure>
+          </div></div>
+        </div>
         <p>Я отправил её вместе с портфолио в форму школы «Фабрика Творцов», тогда ещё «Хохлов Сабатовский», которая запускала курс по Blender. Мне не ответили. Но через пару месяцев написал менеджер и попросил сделать для новичков красивый PDF-чеклист по базовым функциям Blender. Заплатили около трёх тысяч рублей за два часа работы. Потом предложили стать куратором на курсе по анимации: один человек записывает видео, другой проверяет домашние задания. Возраст я нигде не указывал, и никого это не смутило.</p>
         <p>Что дала практика? Практика на работе научила объяснять. А самостоятельная практика, проекты в портфолио, это основное, чему я научился. С университетом сложнее: в CGI безумное количество направлений и стилей, и принципы оценивания творческих работ остаются для меня загадкой. Я перфекционист, мне было сложно встраиваться в оценки и рейтинги: хочешь сделать что-то по-настоящему классное, времени не хватает, не спишь ночами, и нет ощущения, что эти страдания оправданы.</p>
       </div></div>
@@ -199,9 +293,9 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
 </section>
 
 <!-- ======================= 2. ПАЙПЛАЙН ======================= -->
-<section class="stage" id="s2">
+<section class="stage" id="s2" data-accent="#E8894A" data-bg="#171210">
   <header class="stage-head">
-    <span class="stage-no">02</span>
+    <span class="stage-no">2</span>
     <h2>Пайплайн</h2>
     <p class="sub">Как делаются эффекты и что в этой работе меняют нейросети</p>
   </header>
@@ -212,6 +306,13 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
       <div class="a"><div class="at">
         <p>Тут всё довольно просто: кардинальной разницы в подходах нет. Мы используем те же инструменты и методы, что и за рубежом, в том числе китайцы. Ничего уникально другого у нас нет, просто масштаб того, что мы делаем, меньше.</p>
         <p>Наши компании не могут конкурировать с зарубежными по зарплатам, условиям труда и оборудованию из-за нехватки бюджета, поэтому многие ребята уезжают. Сейчас фильмы снимают, но денег на них выделяется немного, а требований много.</p>
+        <div class="slider hs" style="--n:2">
+          <div class="hpin"><div class="slides">
+            <figure class="slide on"><video muted loop playsinline preload="metadata" width="1920" height="810" poster="video/vid-light.jpg" aria-label="Обзор: свет постепенно проявляет шагающего робота"><source src="video/vid-light.webm" type="video/webm"><source src="video/vid-light.mp4" type="video/mp4"></video></figure>
+            <figure class="slide"><img src="img/pipeline-final.jpg" width="2564" height="1099" alt="Шагающий робот: финальный рендер на фоне туманных гор"></figure>
+          </div></div>
+        </div>
+      
       </div></div>
     </article>
 
@@ -220,9 +321,11 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
       <div class="a"><div class="at">
         <p>Тут два ответа. Первый: бывает, что работу не видно, потому что её потом закрыли чем-то. Это почти всегда признак плохо выстроенного пайплайна: если приходится делать то, что в итоге не видно, где-то можно было сэкономить человеко-часы и получить тот же результат.</p>
         <p>Второй: CGI не видно, потому что зритель не понимает, что это CGI. Самые сложные эффекты — не взрывы и не роботы, а те, что должны выглядеть максимально реалистично, например вода или дым. Любой CGI должен выглядеть так, будто его нет, будто роботы участвовали в съёмках и всё происходило на самом деле. Хороших примеров много, но немало и плохих. Первого «Соника» сделали реалистичным, но в контексте фильма он выглядит жутковато.</p>
-        <div class="fig-pair">
-          <figure class="ph" style="--ar:4/3" data-label="Каркас (wireframe)" data-spec="4:3 · один и тот же кадр"></figure>
-          <figure class="ph" style="--ar:4/3" data-label="Финальный рендер" data-spec="4:3 · тот же кадр после рендера"></figure>
+        <div class="slider hs" style="--n:2">
+          <div class="hpin"><div class="slides">
+            <figure class="slide on"><img src="img/film-sonic-first.jpg" width="2000" height="838" alt="Первый дизайн Соника из трейлера фильма"><figcaption>Первый дизайн Соника. Кадр из трейлера фильма «Соник в кино» (2019)</figcaption></figure>
+            <figure class="slide"><img src="img/film-sonic-final.jpg" width="1800" height="754" alt="Переработанный Соник на дороге"><figcaption>Переработанный Соник. Кадр из фильма «Соник в кино» (2020)</figcaption></figure>
+          </div></div>
         </div>
       </div></div>
     </article>
@@ -241,9 +344,9 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
 </section>
 
 <!-- ======================= 3. МАСШТАБ ======================= -->
-<section class="stage" id="s3">
+<section class="stage" id="s3" data-accent="#9BD3BE" data-bg="#1A1C1B">
   <header class="stage-head">
-    <span class="stage-no">03</span>
+    <span class="stage-no">3</span>
     <h2>Масштаб</h2>
     <p class="sub">Чем российское кино отличается от зарубежного и куда уходят специалисты</p>
   </header>
@@ -253,7 +356,11 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
       <h3 class="q"><span class="qn">07</span><span class="qt">Ты знаешь и российский, и зарубежный кинопроцесс. Где российский сильнее?</span></h3>
       <div class="a"><div class="at">
         <p>Объективно, не могу сказать, что он сильнее в чём-то, он просто другой. Если говорить о создании ассетов, он ничем не отличается, просто масштаб меньше. У нас нет ни одного фильма, который побил бы мировую кассу, по крайней мере в наше время. «Иван Васильевич меняет профессию» до сих пор держится на IMDb на уровне восьми с лишним, потому что фильмы тогда объективно были хорошими.</p>
-        <figure class="ph fig-wide" style="--ar:16/9" data-label="Кадр или постер: «Иван Васильевич меняет профессию»" data-spec="16:9 · от 1920×1080"></figure>
+        <div class="slider hs" style="--n:1">
+          <div class="hpin"><div class="slides">
+            <figure class="slide on"><video muted loop playsinline preload="metadata" width="1920" height="810" poster="video/vid-clay.jpg" aria-label="Шагающий робот в сером материале: анимация покоя"><source src="video/vid-clay.webm" type="video/webm"><source src="video/vid-clay.mp4" type="video/mp4"></video></figure>
+          </div></div>
+        </div>
         <p>У меня была преподавательница, бизнесмен, которая вращается в киноиндустрии. Она сказала, что сейчас в нашей стране никому не нужно качество, нужно количество, и только когда количество станет большим, начнётся качество. Во многом это правда: если посмотреть на историю Голливуда, даже сейчас там выходит много низкобюджетных фильмов, просто мы их не замечаем. Чтобы началось качество, люди, которые финансируют кино, должны понять, что это выгодно и приносит деньги. И должны появиться специалисты с таким авторитетом, что они делают качественно.</p>
       </div></div>
     </article>
@@ -262,6 +369,12 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
       <h3 class="q"><span class="qn">08</span><span class="qt">Где Россия отстаёт и почему: деньги, технологии, кадры или организация?</span></h3>
       <div class="a"><div class="at">
         <p>Всё в совокупности. У зарубежного кино чаще всего большая фора. Но бывают фильмы вроде «Всё везде и сразу»: его вытянули на небольшом бюджете, потому что команда была очень сильно замотивирована. А замотивированный специалист, как правило, ищет возможности. Здесь такие возможности просто не находят.</p>
+        <div class="slider hs" style="--n:2">
+          <div class="hpin"><div class="slides">
+            <figure class="slide on"><img src="img/film-eeaao-1.jpg" width="1920" height="1080" alt="Кадр из фильма «Всё везде и сразу»: героиня в офисе, вокруг летают бумаги" style="object-position:50% 22%"><figcaption>Кадр из фильма «Всё везде и сразу» (2022)</figcaption></figure>
+            <figure class="slide"><img src="img/film-eeaao-2.jpg" width="1500" height="830" alt="Кадр из фильма «Всё везде и сразу»: сцена в лифте"><figcaption>Кадр из фильма «Всё везде и сразу» (2022)</figcaption></figure>
+          </div></div>
+        </div>
         <p>Ещё пример: один из самых кассовых мультфильмов в истории китайский. В него вложили столько лет и усилий, что взрывы там выглядят на уровне голливудского кино.</p>
       </div></div>
     </article>
@@ -279,9 +392,9 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
 </section>
 
 <!-- ======================= 4. ФИНАЛЬНЫЙ РЕНДЕР ======================= -->
-<section class="stage" id="s4">
+<section class="stage" id="s4" data-accent="#B3A1FF" data-bg="#14131A">
   <header class="stage-head">
-    <span class="stage-no">04</span>
+    <span class="stage-no">4</span>
     <h2>Финальный рендер</h2>
     <p class="sub">Что в российском кино работает, что мешает и с чего начинать</p>
   </header>
@@ -305,7 +418,12 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
       <h3 class="q"><span class="qn">12</span><span class="qt">Что ты посоветуешь тем, кто только идёт в профессию?</span></h3>
       <div class="a"><div class="at">
         <p>Сразу понять, что именно тебе нравится: узкие специалисты ценятся больше, чем широкие. Закопаться в сферу, разобраться в нюансах, сделать портфолио, лучше целый год, если есть такая возможность. И сразу идти работать джуном, не тратить время на обучение. Если бы я пришёл в любую компанию, связанную с кино или играми, до образования, я бы пришёл джуном. И после образования пришёл бы тем же джуном: знаний за четыре года стало бы чуть больше, но образование чаще отнимает больше времени, чем даёт возможностей.</p>
-        <figure class="ph fig-wide" data-label="Лучший рендер Михаила" data-spec="16:9 · от 1920×1080"></figure>
+        <div class="slider hs" style="--n:2">
+          <div class="hpin"><div class="slides">
+            <figure class="slide on"><video muted loop playsinline preload="metadata" width="1920" height="810" poster="video/vid-walker.jpg" aria-label="Обзор работы: шагающий робот, вращение камеры"><source src="video/vid-walker.webm" type="video/webm"><source src="video/vid-walker.mp4" type="video/mp4"></video></figure>
+            <figure class="slide"><img src="img/best-render.jpg" width="2560" height="1080" alt="Два робота-шагохода: вид сзади и спереди, финальный рендер"></figure>
+          </div></div>
+        </div>
         <p>Помимо основной специальности ты проходишь дополнительные предметы. У нас, например, есть Python, и зачем дизайнеру Python, непонятно. Конкретная специализация начинается только на третьем-четвёртом курсе, и по специальности из диплома идёт всего один год из четырёх. А в 3D это на самом деле пайплайн из нескольких людей: в каждом направлении много тонкостей, которые нужно знать, чтобы делать хорошо. Поэтому мой совет: сфокусируйтесь на чём-то и делайте это хорошо. Делайте сразу в студии, с людьми, которые давно в профессии. Так гораздо быстрее учишься, потому что преподаватели в индустрии чаще разбираются меньше, чем практикующие специалисты, если они не совмещают одно с другим.</p>
       </div></div>
     </article>
@@ -317,36 +435,71 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.75 'IBM Plex Sans',s
 </main>
 
 <!-- ======================= ФИНАЛ ======================= -->
-<footer class="outro">
+<footer class="outro" data-bg="#121212" data-accent="#E6E6E4">
   <p class="outro-text">В этом разговоре нет формулы успеха, зато есть честный взгляд изнутри. В российском кино хватает людей, которые умеют делать хорошо, и главные препятствия лежат не в талантах, а в условиях: сроки, зарплаты, бюджеты. А тем, кто только идёт в профессию, Михаил советует не ждать диплома: выбрать направление, собрать портфолио и идти в студию.</p>
-  <div class="author">
-    <div class="ph sm" style="--ar:1/1" data-label="Фото автора" data-spec="1:1"></div>
-    <div><b class="ph-text">[Имя автора]</b><br><span>Автор текста</span></div>
-  </div>
-  <div class="foot">
-    <p class="kicker">Интервью · CGI и кино</p>
-  </div>
+
+  <section class="credits" aria-label="Титры">
+    <dl>
+      <div><dt>Герой</dt><dd>Михаил Загитов</dd></div>
+      <div><dt>Текст</dt><dd>Елизавета Курепина</dd></div>
+      <div><dt>Иллюстрации</dt><dd>Михаил Загитов</dd></div>
+    </dl>
+    <a class="again" href="#top">Читать сначала ↑</a>
+  </section>
 </footer>
 
+</div>
 </div>
 
 <script>
 (function(){
   var bar=document.getElementById('progress');
-  var links=[].slice.call(document.querySelectorAll('.toc a'));
-  var stages=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function lvl(sel){var a=[].slice.call(document.querySelectorAll(sel));return{a:a,t:a.map(function(x){return document.querySelector(x.getAttribute('href'))})}}
+  var secs=lvl('.toc .th a'),subs=lvl('.toc .ts a');
+  var groups=[].slice.call(document.querySelectorAll('.toc .tg'));
   var busy=false;
+  /* смена кадров по прокрутке и фон страницы под блок */
+  var hs=[].slice.call(document.querySelectorAll('.slider.hs')).map(function(el){
+    var tr=el.querySelector('.slides');return{el:el,pin:el.querySelector('.hpin'),track:tr,n:tr.children.length,cur:-1,vis:null}});
+  var blocks=[].slice.call(document.querySelectorAll('[data-bg]')),curBg='';
+  function frame(){
+    hs.forEach(function(h){
+      var r=h.el.getBoundingClientRect(),ph=h.pin.offsetHeight,span=r.height-ph,top0=(innerHeight-ph)/2;
+      var p=span>0?Math.min(1,Math.max(0,(top0-r.top)/span)):0;
+      var idx=Math.min(h.n-1,Math.floor(p*h.n));
+      var vr=h.pin.getBoundingClientRect(),vis=vr.bottom>0&&vr.top<innerHeight;
+      if(idx!==h.cur||vis!==h.vis){
+        h.cur=idx;h.vis=vis;
+        [].forEach.call(h.track.children,function(sl,i){
+          sl.classList.toggle('on',i===idx);
+          var v=sl.querySelector('video');
+          if(v){if(i===idx&&vis){try{v.currentTime=0}catch(e){}var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()}
+        });
+      }
+    });
+    var mid=innerHeight*0.5,col=null,ac=null;
+    blocks.forEach(function(b){var r=b.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){col=b.dataset.bg;ac=b.dataset.accent}});
+    if(col&&col!==curBg){curBg=col;var st=document.documentElement.style;st.setProperty('--page-bg',col);if(ac)st.setProperty('--accent',ac)}
+  }
   function update(){
     busy=false;
+    frame();
     var max=document.documentElement.scrollHeight-innerHeight;
     bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
-    var cur=-1;
-    stages.forEach(function(s,i){if(s.getBoundingClientRect().top<=innerHeight*0.4)cur=i});
-    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    [secs,subs].forEach(function(set){
+      var cur=-1;
+      set.t.forEach(function(el,i){if(el.getBoundingClientRect().top<=innerHeight*0.4)cur=i});
+      set.a.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+      if(set===secs)groups.forEach(function(g,i){g.classList.toggle('open',i===cur)});
+    });
   }
   addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(update)}},{passive:true});
   addEventListener('resize',update);
   update();
+
+
+  /* видео: без звука, по кругу; запускает и останавливает блок выше */
+  [].forEach.call(document.querySelectorAll('video'),function(v){v.muted=true;v.loop=true;v.controls=false});
 })();
 </script>
 </body>
